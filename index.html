@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hello Haram! ❤️</title>
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        text-align: center;
+        background: linear-gradient(to right, #ff9a9e, #fad0c4);
+        color: white;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+    }
+    h1 {
+        margin-top: 100px;
+        font-size: 2.5em;
+    }
+    p {
+        font-size: 1.5em;
+        margin-top: 20px;
+    }
+    button {
+        background-color: #ff4d6d;
+        border: none;
+        padding: 15px 30px;
+        margin: 30px 20px;
+        font-size: 1.2em;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    button:hover {
+        background-color: #ff1a40;
+    }
+    .emoji {
+        position: absolute;
+        font-size: 2em;
+        animation: float 1s linear forwards;
+    }
+    @keyframes float {
+        0% { transform: translateY(0) translateX(0); opacity: 1; }
+        100% { transform: translateY(-300px) translateX(30px); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<h1>Hello Haram! ❤️</h1>
+<p>If I asked you to be mine, would you say yes?</p>
+
+<button onclick="respond(true)">Yes</button>
+<button onclick="respond(false)">No</button>
+
+<script>
+function respond(answer){
+    // Spawn emojis instantly on click
+    if(answer){
+        spawnEmojis(["😊","❤️"], 30);
+        setTimeout(()=>{
+            window.location.href = "yes.html";
+        }, 1000); // 1 second delay
+    } else {
+        spawnEmojis(["😔"], 30);
+        setTimeout(()=>{
+            window.location.href = "no.html";
+        }, 1000); // 1 second delay
+    }
+}
+
+function spawnEmojis(emojiArray, count){
+    for(let i=0;i<count;i++){
+        let e = document.createElement("div");
+        e.className="emoji";
+        e.innerHTML = emojiArray[Math.floor(Math.random()*emojiArray.length)];
+        e.style.left = Math.random()*window.innerWidth + "px";
+        e.style.animationDuration = (0.8 + Math.random()*0.5)+"s";
+        document.body.appendChild(e);
+        setTimeout(()=>{e.remove();},1200);
+    }
+}
+</script>
+
+</body>
+</html>

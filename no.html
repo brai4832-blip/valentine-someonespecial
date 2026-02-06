@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dear Haram 😔</title>
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        text-align: center;
+        background: #a1a1a1;
+        color: white;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+    }
+    h1 {
+        margin-top: 150px;
+        font-size: 2em;
+    }
+    .emoji {
+        position: absolute;
+        font-size: 2em;
+        animation: float 1s linear forwards;
+    }
+    @keyframes float {
+        0% { transform: translateY(0) translateX(0); opacity: 1; }
+        100% { transform: translateY(-300px) translateX(30px); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<h1>😔 I respect your feelings,<br>Thanks for being Honest.</h1>
+
+<script>
+function spawnEmojis(emojiArray, count){
+    for(let i=0;i<count;i++){
+        let e = document.createElement("div");
+        e.className="emoji";
+        e.innerHTML = emojiArray[Math.floor(Math.random()*emojiArray.length)];
+        e.style.left = Math.random()*window.innerWidth + "px";
+        e.style.animationDuration = (0.8 + Math.random()*0.2)+"s";
+        document.body.appendChild(e);
+        setTimeout(()=>{e.remove();},1200);
+    }
+}
+
+// On page load, spawn sad emojis instantly
+window.onload = () => {
+    spawnEmojis(["😔"], 50);
+}
+</script>
+
+</body>
+</html>
